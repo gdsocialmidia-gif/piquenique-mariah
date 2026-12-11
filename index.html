@@ -8,7 +8,10 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Piquenique da Mariah · 5 aninhos">
 <meta property="og:description" content="Sábado, 06/02/2027, às 14h. Toque para ver o convite e confirmar sua presença!">
-<meta property="og:image" content="capa.png">
+<meta property="og:url" content="https://gdsocialmidia-gif.github.io/piquenique-mariah/">
+<meta property="og:image" content="https://gdsocialmidia-gif.github.io/piquenique-mariah/capa.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Pacifico&display=swap" rel="stylesheet">
 <style>
@@ -184,13 +187,17 @@ button,.btn{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 <script>
 // ===== Personalize aqui =====
 var PARTY = new Date(2027, 1, 6, 14, 0, 0);   // 06/02/2027 às 14h
-var LOCAL = "";      // nome do local (deixe vazio enquanto não definido)
+var LOCAL = "Espaço América 1 · São Luís de Montes Belos";      // nome do local (deixe vazio enquanto não definido)
 var MAP_QUERY = "";  // endereço para o Google Maps (deixe vazio enquanto não definido)
+var MAP_URL = "https://maps.app.goo.gl/D7ApQYVUab4hNFiU8";  // link do Google Maps do local
 var YT_ID = "dzuivWm4AbM";
 // ============================
 var mapBtn = document.getElementById('mapBtn');
 if (LOCAL) document.getElementById('localTxt').textContent = LOCAL;
-if (MAP_QUERY) {
+else if (MAP_URL) document.getElementById('localTxt').textContent = 'Toque no botão abaixo para ver o local no mapa';
+if (MAP_URL) {
+  mapBtn.href = MAP_URL;
+} else if (MAP_QUERY) {
   mapBtn.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(MAP_QUERY);
 } else {
   mapBtn.removeAttribute('href'); mapBtn.style.opacity = '.55'; mapBtn.style.cursor = 'default';
